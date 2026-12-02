@@ -98,15 +98,15 @@
     <a href="/" class="nav-logo"><svg width="18" height="18" viewBox="0 0 28 28" fill="none" style="flex-shrink:0"><polygon points="14,2 16.5,10.5 25,10.5 18.5,15.5 21,24 14,19 7,24 9.5,15.5 3,10.5 11.5,10.5" fill="#4a82a6"/></svg><span>Next Stage <span class="logo-talent">Talent</span><span class="logo-sub">Casting &amp; Modelling Agency</span></span></a>
     <ul class="nav-links">
       <li><a href="/">Home</a></li>
-      <li><a href="talent.html">Talent</a></li>
-      <li><a href="about.html">About Us</a></li>
-      <li><a href="success-stories.html">Success Stories</a></li>
-          <li><a href="testimonials.html">Testimonials</a></li>
-      <li><a href="jobs.html">Jobs</a></li>
-      <li><a href="blog.html" class="active">Blog</a></li>
-      <li><a href="faqs.html">FAQ's</a></li>
-      <li><a href="apply.html" class="nav-cta" style="background:var(--blue-deep);color:#fff;">Apply Now</a></li>
-      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+      <li><a href="talent">Talent</a></li>
+      <li><a href="about">About Us</a></li>
+      <li><a href="success-stories">Success Stories</a></li>
+          <li><a href="testimonials">Testimonials</a></li>
+      <li><a href="jobs">Jobs</a></li>
+      <li><a href="blog" class="active">Blog</a></li>
+      <li><a href="faqs">FAQ's</a></li>
+      <li><a href="apply" class="nav-cta" style="background:var(--blue-deep);color:#fff;">Apply Now</a></li>
+      <li><a href="contact" class="nav-cta">Contact Us</a></li>
     </ul>
     <div class="nav-hamburger"><span></span><span></span><span></span></div>
   </div>
@@ -196,31 +196,31 @@
         <div class="footer-heading">Navigate</div>
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
-          <li><a href="talent.html">Talent</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="jobs.html">Jobs</a></li>
+          <li><a href="talent">Talent</a></li>
+          <li><a href="about">About</a></li>
+          <li><a href="blog">Blog</a></li>
+          <li><a href="jobs">Jobs</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-heading">Agency</div>
         <ul class="footer-links">
-          <li><a href="success-stories.html">Success Stories</a></li>
-          <li><a href="testimonials.html">Testimonials</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="faqs.html">FAQ's</a></li>
-          <li><a href="fees.html">Fees Explained</a></li>
-          <li><a href="how-it-works.html">How It Works</a></li>
-          <li><a href="next-stage-talent-london.html">Next Stage Talent London</a></li>
-          <li><a href="is-next-stage-talent-legit.html">Is Next Stage Talent Legit?</a></li>
-          <li><a href="apply.html">Apply Now</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="success-stories">Success Stories</a></li>
+          <li><a href="testimonials">Testimonials</a></li>
+          <li><a href="reviews">Reviews</a></li>
+          <li><a href="faqs">FAQ's</a></li>
+          <li><a href="fees">Fees Explained</a></li>
+          <li><a href="how-it-works">How It Works</a></li>
+          <li><a href="next-stage-talent-london">Next Stage Talent London</a></li>
+          <li><a href="is-next-stage-talent-legit">Is Next Stage Talent Legit?</a></li>
+          <li><a href="apply">Apply Now</a></li>
+          <li><a href="contact">Contact</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-heading">Legal</div>
         <ul class="footer-links">
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="terms">Terms &amp; Conditions</a></li>
         </ul>
       </div>
     </div>
@@ -262,7 +262,7 @@
         postDiv.style.display = 'block';
         postDiv.innerHTML = `
           <div class="container" style="max-width:760px;padding:60px 20px;">
-            <a href="blog.html" style="color:var(--blue-main);font-size:14px;">← Back to Blog</a>
+            <a href="blog" style="color:var(--blue-main);font-size:14px;">← Back to Blog</a>
             <div style="margin-top:32px;">
               <div style="font-size:13px;color:var(--mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;">${esc(p.category || 'News')} · ${formatDate(p.created_at)}</div>
               <h1 style="font-size:clamp(28px,4vw,44px);line-height:1.2;margin-bottom:20px;">${esc(p.title)}</h1>
@@ -272,7 +272,7 @@
           </div>`;
       } catch(e) {
         document.getElementById('blog-post-view').style.display = 'block';
-        document.getElementById('blog-post-view').innerHTML = '<div class="container" style="padding:60px 20px;text-align:center;"><p>Post not found. <a href="blog.html">Back to Blog</a></p></div>';
+        document.getElementById('blog-post-view').innerHTML = '<div class="container" style="padding:60px 20px;text-align:center;"><p>Post not found. <a href="blog">Back to Blog</a></p></div>';
       }
     }
     loadSinglePost();
