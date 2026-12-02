@@ -944,7 +944,8 @@ async function compressImage(file) {
     img.onload = () => {
       URL.revokeObjectURL(url);
       let w = img.width, h = img.height;
-      const maxPx = 1000;
+      // Cap at 1600px — enough for any web display, keeps full detail
+      const maxPx = 1600;
       if (w > maxPx || h > maxPx) {
         if (w > h) { h = Math.round(h * maxPx / w); w = maxPx; }
         else { w = Math.round(w * maxPx / h); h = maxPx; }
@@ -952,16 +953,14 @@ async function compressImage(file) {
       const canvas = document.createElement('canvas');
       canvas.width = w; canvas.height = h;
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      // Try quality 0.75, then reduce further if still over 800KB
+      // Try WebP first (30-50% smaller than JPEG at same quality)
+      const supportsWebP = canvas.toDataURL('image/webp').startsWith('data:image/webp');
+      const fmt = supportsWebP ? 'image/webp' : 'image/jpeg';
+      const ext = supportsWebP ? '.webp' : '.jpg';
+      // Quality 0.90 — visually lossless, still much smaller than original
       canvas.toBlob(blob => {
-        if (blob.size > 800 * 1024) {
-          canvas.toBlob(blob2 => {
-            resolve(new File([blob2], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
-          }, 'image/jpeg', 0.55);
-        } else {
-          resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
-        }
-      }, 'image/jpeg', 0.75);
+        resolve(new File([blob], file.name.replace(/\.[^.]+$/, ext), { type: fmt }));
+      }, fmt, 0.90);
     };
     img.src = url;
   });
