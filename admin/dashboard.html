@@ -1866,8 +1866,8 @@ async function loadAppDocuments(appId) {
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:16px;">${icons[d.file_type]||'📄'}</span>
           <div>
-            <a href="/uploads/${d.filename}" target="_blank" style="font-size:13px;font-weight:600;color:#1e2d3d;text-decoration:none;" onmouseover="this.style.color='#4a82a6'" onmouseout="this.style.color='#1e2d3d'">${d.original_name}</a>
-            <div style="font-size:11px;color:#6b7c8d;">${d.file_type} · Uploaded ${d.uploaded_at ? d.uploaded_at.split('T')[0] : ''}</div>
+            <a href="${d.file_url || '#'}" target="_blank" style="font-size:13px;font-weight:600;color:#1e2d3d;text-decoration:none;" onmouseover="this.style.color='#4a82a6'" onmouseout="this.style.color='#1e2d3d'">${d.filename || d.original_name || 'Document'}</a>
+            <div style="font-size:11px;color:#6b7c8d;">${d.file_type || ''} · Uploaded ${(d.created_at || d.uploaded_at || '').split('T')[0]}</div>
           </div>
         </div>
         <button onclick="deleteAppDocument(${d.id}, ${appId})" style="background:none;border:none;cursor:pointer;color:#c0392b;font-size:16px;padding:4px 8px;" title="Delete">🗑</button>
