@@ -944,7 +944,7 @@ async function compressImage(file) {
     img.onload = () => {
       URL.revokeObjectURL(url);
       let w = img.width, h = img.height;
-      const maxPx = 1200;
+      const maxPx = 1000;
       if (w > maxPx || h > maxPx) {
         if (w > h) { h = Math.round(h * maxPx / w); w = maxPx; }
         else { w = Math.round(w * maxPx / h); h = maxPx; }
@@ -952,16 +952,16 @@ async function compressImage(file) {
       const canvas = document.createElement('canvas');
       canvas.width = w; canvas.height = h;
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      // Try quality 0.80, then reduce further if still over 1MB
+      // Try quality 0.75, then reduce further if still over 800KB
       canvas.toBlob(blob => {
-        if (blob.size > 1024 * 1024) {
+        if (blob.size > 800 * 1024) {
           canvas.toBlob(blob2 => {
             resolve(new File([blob2], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
-          }, 'image/jpeg', 0.65);
+          }, 'image/jpeg', 0.55);
         } else {
           resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
         }
-      }, 'image/jpeg', 0.80);
+      }, 'image/jpeg', 0.75);
     };
     img.src = url;
   });
