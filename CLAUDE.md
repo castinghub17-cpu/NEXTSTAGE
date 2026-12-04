@@ -8,3 +8,7 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## context-mode
+
+The context-mode Claude Code plugin (https://github.com/mksglu/context-mode) is enabled for this repo in `.claude/settings.json`, pinned to release `v2.2.7`. When you trust the folder, Claude Code offers to install it. It needs Node 24.15 or later on the machine. After install, restart Claude Code and run `/ctx-doctor` to check it. To move to a newer release, change the `ref` in `.claude/settings.json`.
