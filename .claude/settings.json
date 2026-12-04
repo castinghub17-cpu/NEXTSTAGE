@@ -34,5 +34,17 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "context-mode": {
+      "source": {
+        "source": "github",
+        "repo": "mksglu/context-mode",
+        "ref": "v2.2.7"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "context-mode@context-mode": true
   }
 }
